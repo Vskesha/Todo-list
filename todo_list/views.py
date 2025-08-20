@@ -1,4 +1,4 @@
-from django.shortcuts import redirect
+from django.shortcuts import redirect, get_object_or_404
 from django.urls import reverse_lazy
 from django.views import generic
 
@@ -29,7 +29,7 @@ class TaskDeleteView(generic.DeleteView):
 
 
 def toggle_task_status(request, pk):
-    task = Task.objects.get(pk=pk)
+    task = get_object_or_404(Task, id=pk)
     task.is_done = not task.is_done
     task.save()
     return redirect("todo_list:task-list")
